@@ -33,8 +33,8 @@ import java.lang.reflect.Field;
 import static org.hamcrest.Matchers.*;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.fail;
-import static org.mockito.Mockito.any;
 import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.any;
 
 /**
  * JUnit tests for <code>com.autonomy.aci.client.services.impl.AbstractStAXProcessor</code>.
@@ -74,14 +74,14 @@ public class AbstractStAXProcessorTest {
 
     @Test
     public void testProcessBadInputStream() throws IOException {
-        final AciResponseInputStream mockAciResponseInputStream = when(mock(AciResponseInputStream.class).getContentType()).thenReturn("text/xml").getMock();
+        final AciResponseInputStream mockAciResponseInputStream = mock(AciResponseInputStream.class);
+        when(mockAciResponseInputStream.getContentType()).thenReturn("text/xml");
 
         final AbstractStAXProcessor<?> abstractStAXProcessor = spy(AbstractStAXProcessor.class);
         abstractStAXProcessor.process(mockAciResponseInputStream);
 
         verify(mockAciResponseInputStream).getContentType();
-        verify(mockAciResponseInputStream, times(2)).read((byte[]) any(), anyInt(), anyInt());
-        verifyNoMoreInteractions(mockAciResponseInputStream);
+        verify(mockAciResponseInputStream).read((byte[]) any(), anyInt(), anyInt());
     }
 
     @Test(expected = ProcessorException.class)

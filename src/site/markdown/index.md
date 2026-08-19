@@ -13,7 +13,7 @@ java-aci-api-ng is available from the central Maven repository.
     <dependency>
         <groupId>com.hp.autonomy.aci.client</groupId>
         <artifactId>aci-api</artifactId>
-        <version>26.3.0</version>
+        <version>26.3.1</version>
     </dependency>
 
 The AciService's executeAction methods are responsible for executing ACI actions. An AciServiceImpl can either be created
